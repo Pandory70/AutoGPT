@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniques d'Europa — RPG Médiéval</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ Setup screen (shown until player creates a character) ═══ -->
+  <div id="setup-screen">
+    <div class="setup-card">
+      <h2>Chroniques d'Europa</h2>
+      <p class="subtitle">Un jeu narratif médiéval avec intelligence artificielle</p>
+
+      <div class="form-group">
+        <label for="player-name">Votre nom</label>
+        <input type="text" id="player-name" placeholder="Entrez votre nom…" maxlength="40" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="player-status">Votre statut</label>
+        <select id="player-status">
+          <option value="peasant">Paysan — humble habitant des campagnes</option>
+          <option value="noble" selected>Noble — seigneur d'influence régionale</option>
+          <option value="king">Roi — souverain redouté de l'Europe</option>
+        </select>
+      </div>
+
+      <button id="start-btn">Commencer l'aventure</button>
+      <p id="setup-error"></p>
+    </div>
+  </div>
+
+  <!-- ═══ Header ═══ -->
+  <header>
+    <h1>⚔ Chroniques d'Europa</h1>
+    <div id="player-info">—</div>
+  </header>
+
+  <!-- ═══ Main layout ═══ -->
+  <main>
+
+    <!-- Map panel -->
+    <div id="map-panel" style="position:relative;">
+      <svg id="europe-map" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <!-- Legend -->
+      <div id="map-legend">
+        <div><div class="legend-box legend-active"></div> Votre position</div>
+        <div><div class="legend-box legend-neighbor"></div> Régions accessibles</div>
+        <div><div class="legend-box legend-other"></div> Régions lointaines</div>
+      </div>
+    </div>
+
+    <!-- Game panel -->
+    <div id="game-panel">
+
+      <!-- Region info bar -->
+      <div id="region-bar">
+        <div class="region-name" id="region-name">—</div>
+        <div class="region-city" id="region-city"></div>
+        <div class="region-desc" id="region-desc">Créez votre personnage pour commencer.</div>
+      </div>
+
+      <!-- Narrative history -->
+      <div id="narrative-history"></div>
+
+      <!-- Action input zone -->
+      <div id="action-zone">
+        <textarea
+          id="action-input"
+          placeholder="Décrivez votre action… (Ctrl+Entrée pour envoyer)"
+          disabled
+        ></textarea>
+        <button id="send-btn" disabled>Agir</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
